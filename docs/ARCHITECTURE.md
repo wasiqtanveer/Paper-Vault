@@ -102,18 +102,32 @@ migration files through `npx supabase db query --remote --read-only` (RLS enable
 guard and stamp triggers present, rejection reasons, uploader names, teacher titles). It needs a
 linked Supabase project (`npx supabase link`) and is read-only; it never writes.
 
-## Link previews for shared papers
+## Public pages, search and link previews
 
-PaperVault is a client-rendered SPA behind an auth wall: every route except
-`/login` and `/register` redirects signed-out visitors to `/login`, and
-`usePageMeta` sets per-page titles in the browser only. Social crawlers do not
-run JavaScript or sign in, so any shared link (including `/paper/:id`) previews
-with the static tags in `index.html` (site title, description and the
-1200x630 `og-image.png`).
+The read-only vault is public: Home, Browse, `/paper/:id` (approved papers only),
+About and Hall of Fame render for signed-out visitors, as RLS already allowed.
+Upload, Profile, Mod and Admin stay behind `ProtectedRoute`, which sends
+visitors to `/login`.
 
-This is a deliberate trade-off: papers are student uploads gated to signed-in
-users, so a per-paper public preview would also expose the title and image to
-anyone with the link. If public sharing is wanted later, the least invasive
-route is a Vercel edge middleware that serves `/paper/:id` to crawlers with
-`og:title` and `og:image` taken from the (approved) paper row, leaving the SPA
-untouched for people.
+Metadata for each public page lives in `src/lib/seo.js`, which both sides import:
+
+- **In the browser**, `usePageMeta(title, description, { noindex, path, image, jsonLd })`
+  sets the title, description, canonical (path only, never the query string),
+  Open Graph and Twitter tags, and page JSON-LD, and restores them on unmount.
+  Private, auth and error pages pass `noindex`. A paper that is not approved is
+  `noindex` too.
+- **For crawlers**, most of which never run JavaScript, `vercel.json` rewrites
+  bot user agents on the public routes to `api/render.js`. It fetches the built
+  `index.html`, replaces the block between `<!-- seo:start -->` and
+  `<!-- seo:end -->` with the page's real tags and JSON-LD (`LearningResource`
+  plus `BreadcrumbList` for a paper), and puts a plain-HTML copy of the content
+  (heading, details, links to recent papers) inside `#root`. React replaces
+  `#root` on first render, so the app still works for any client that runs it.
+  An unknown or non-approved paper gets a `noindex` 404. People never hit this
+  function.
+- **`/sitemap.xml`** is rewritten to `api/sitemap.js`, which lists the public
+  pages plus every approved paper from Supabase (anon key, so RLS applies) and
+  is cached at the edge for an hour.
+
+`index.html` deliberately has no static canonical: one would point every route
+at the home page.

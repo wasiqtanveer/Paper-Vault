@@ -1,10 +1,14 @@
+# The read-only vault (home, browse, papers, about, hall of fame) is public.
+# Account pages and the API are not useful in search results.
 User-agent: *
 Allow: /
 Disallow: /login
 Disallow: /register
+Disallow: /reset-password
 Disallow: /upload
 Disallow: /profile
 Disallow: /mod
 Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://paper-vault-ivory.vercel.app/sitemap.xml
