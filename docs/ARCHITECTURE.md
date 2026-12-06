@@ -118,7 +118,7 @@ Metadata for each public page lives in `src/lib/seo.js`, which both sides import
   `noindex` too.
 - **For crawlers**, most of which never run JavaScript, `vercel.json` rewrites
   bot user agents on the public routes to `api/render.js`. It fetches the built
-  `index.html`, replaces the block between `<!-- seo:start -->` and
+  app shell, replaces the block between `<!-- seo:start -->` and
   `<!-- seo:end -->` with the page's real tags and JSON-LD (`LearningResource`
   plus `BreadcrumbList` for a paper), and puts a plain-HTML copy of the content
   (heading, details, links to recent papers) inside `#root`. React replaces
@@ -131,3 +131,9 @@ Metadata for each public page lives in `src/lib/seo.js`, which both sides import
 
 `index.html` deliberately has no static canonical: one would point every route
 at the home page.
+
+On Vercel the shell ships as `dist/app.html`, not `index.html` (a plugin in
+`vite.config.js` renames it, only when `VERCEL` is set). Vercel serves a static
+file before it applies rewrites, so an `index.html` would answer `/` directly and
+the crawler rewrite for the home page would never run. `vercel.json` rewrites
+every app route, `/` included, to `/app.html`.

@@ -22,7 +22,7 @@ const PAPER = {
 function mockFetch({ papers = [PAPER], shell = SHELL } = {}) {
   globalThis.fetch = vi.fn(async url => {
     const u = String(url);
-    if (u.endsWith('/index.html')) return new Response(shell);
+    if (u.endsWith('/app.html')) return new Response(shell);
     if (u.includes('/rest/v1/papers')) {
       const byId = u.match(/id=eq\.([^&]+)/);
       return Response.json(byId ? papers.filter(p => p.id === byId[1]) : papers);

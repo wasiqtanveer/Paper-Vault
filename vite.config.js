@@ -1,10 +1,29 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { renameSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+/**
+ * On Vercel, ship the app shell as app.html instead of index.html. Vercel
+ * serves a static file before it applies rewrites, so a dist/index.html would
+ * answer "/" itself and the crawler rewrite for the home page would never run.
+ * vercel.json rewrites every app route (including "/") to /app.html instead.
+ * Local dev and preview keep index.html.
+ */
+const vercelShell = () => ({
+  name: 'vercel-app-shell',
+  apply: 'build',
+  closeBundle() {
+    if (!process.env.VERCEL) return
+    const out = resolve(import.meta.dirname, 'dist')
+    renameSync(resolve(out, 'index.html'), resolve(out, 'app.html'))
+  },
+})
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), vercelShell()],
   server: {
     // Pinned, not just preferred. Google sign-in sends Supabase a `redirectTo`
     // of window.location.origin, and Supabase only honours that if the exact

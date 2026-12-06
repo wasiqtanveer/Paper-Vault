@@ -23,12 +23,14 @@ const ldScript = data => `<script type="application/ld+json">${JSON.stringify(da
 const SHELL_TTL_MS = 5 * 60 * 1000;
 let shell = { html: null, at: 0 };
 
-/** The built index.html, fetched from this deployment and kept warm for a few minutes. */
+/** The built app shell, fetched from this deployment and kept warm for a few minutes. */
 async function loadShell(origin) {
   if (shell.html && Date.now() - shell.at < SHELL_TTL_MS) return shell.html;
   try {
-    const res = await fetch(`${origin}/index.html`, { signal: AbortSignal.timeout(3000) });
-    if (!res.ok) throw new Error(`index.html ${res.status}`);
+    // Vercel builds ship the shell as app.html (see vite.config.js); local builds as index.html.
+    let res = await fetch(`${origin}/app.html`, { signal: AbortSignal.timeout(3000) });
+    if (res.status === 404) res = await fetch(`${origin}/index.html`, { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error(`app shell ${res.status}`);
     const html = await res.text();
     if (!html.includes('<!-- seo:start') || !html.includes('<div id="root">')) throw new Error('index.html is missing its markers');
     shell = { html, at: Date.now() };
