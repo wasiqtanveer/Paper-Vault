@@ -91,8 +91,8 @@ Four levels of access. Each one is a strict superset of the one above it.
 
 | | **Visitor** | **Student** | **Moderator** | **Admin** |
 |---|:---:|:---:|:---:|:---:|
-| View approved papers | — | ✅ | ✅ | ✅ |
-| Search & filter the vault | — | ✅ | ✅ | ✅ |
+| View approved papers | ✅ | ✅ | ✅ | ✅ |
+| Search & filter the vault | ✅ | ✅ | ✅ | ✅ |
 | Upload a paper | — | ✅ | ✅ | ✅ |
 | See own pending / rejected | — | ✅ | ✅ | ✅ |
 | Report a bad paper | — | ✅ | ✅ | ✅ |
@@ -104,10 +104,9 @@ Four levels of access. Each one is a strict superset of the one above it.
 | Manage subjects & teachers | — | — | — | ✅ |
 | Curate the Hall of Fame | — | — | — | ✅ |
 
-> **Note on the visitor column.** The app currently runs behind a **hard auth wall** — an
-> unauthenticated visitor is redirected to `/login` before any page renders. The database
-> policies still permit public reads of approved papers, so opening the vault to visitors
-> is a front-end change only, not a security rewrite.
+> **Note on the visitor column.** Signed-out visitors (and search engines) can browse and
+> view approved papers; everything else redirects to `/login`. This matches the database
+> policies, which have always allowed public reads of approved papers.
 
 <br/>
 

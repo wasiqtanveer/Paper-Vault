@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, m, MotionConfig, LazyMotion } from 'framer-motion';
 import { Suspense, lazy, useDeferredValue, useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
@@ -64,7 +64,7 @@ function PageWrap({ children }) {
 
 function Shell() {
   const location = useLocation();
-  const { loading, user } = useAuth();
+  const { loading } = useAuth();
   const isAuthPage = AUTH_ROUTES.includes(location.pathname);
 
   /**
@@ -101,11 +101,9 @@ function Shell() {
   // show the shell's shape rather than a full-screen loader.
   if (loading) return <ShellSkeleton />;
 
-  // Force auth wall — redirect to login if not authenticated and not on auth page
-  if (!user && !isAuthPage) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
+  // The read-only vault (Home, Browse, papers, About, Hall of Fame) is public so
+  // visitors and search engines can reach it. Pages that act on an account are
+  // wrapped in ProtectedRoute below, which sends visitors to /login.
   if (isAuthPage) {
     return (
       <Suspense fallback={null}>
