@@ -4,6 +4,7 @@ import { m } from 'framer-motion';
 import { Trophy, GitBranch, ExternalLink, Globe, AlertTriangle, Copy, Check, Music, VolumeX } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { usePageMeta } from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/seo';
 import { SkeletonRow } from '../components/Skeleton';
 import './HallOfFame.css';
 
@@ -46,7 +47,7 @@ export default function HallOfFame() {
   const [fetchError,   setFetchError]   = useState(null);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
-  usePageMeta('Hall of Fame', 'The top contributors who keep the PaperVault library growing.');
+  usePageMeta(PAGE_META.hallOfFame.title, PAGE_META.hallOfFame.description);
 
   // Autoplay on mount; stop and reset when leaving the page.
   useEffect(() => {
@@ -109,7 +110,7 @@ export default function HallOfFame() {
       </button>
 
       <div className="topbar">
-        <span className="topbar-title">Hall of Fame</span>
+        <h1 className="topbar-title">Hall of Fame</h1>
       </div>
 
       <div className="page-inner">
@@ -120,7 +121,7 @@ export default function HallOfFame() {
             <Trophy size={22} />
           </div>
           <div className="hof-banner-body">
-            <div className="hof-banner-title">Our Amazing Contributors</div>
+            <h2 className="hof-banner-title">Our Amazing Contributors</h2>
             <div className="hof-banner-desc">
               PaperVault exists because of the people who believed in it. This page honours everyone
               who has contributed — whether by sharing papers, reporting bugs, suggesting features,
@@ -133,7 +134,7 @@ export default function HallOfFame() {
         {/* Contributors table card */}
         <m.div className="admin-section" {...fadeUp(1)}>
           <div className="admin-section-header">
-            <div className="section-title">Contributors</div>
+            <h2 className="section-title">Contributors</h2>
             {!loading && !fetchError && (
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 {contributors.length} {contributors.length === 1 ? 'person' : 'people'}

@@ -1,5 +1,6 @@
 import GoogleIcon from '../components/GoogleIcon';
 import { useState } from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 import PasswordInput from '../components/PasswordInput';
@@ -9,6 +10,7 @@ import { looksLikePausedBackend } from '../lib/authErrors';
 import './Login.css';
 
 export default function Login() {
+  usePageMeta('Sign in', undefined, { noindex: true });
   const { signIn, signInWithGoogle, resetPassword } = useAuth();
   const navigate   = useNavigate();
   const location   = useLocation();

@@ -22,6 +22,7 @@ import EditPaperModal from '../components/EditPaperModal';
 import RejectReasonForm from '../components/RejectReasonForm';
 import { SkeletonLine, SkeletonBlock } from '../components/Skeleton';
 import { usePageMeta } from '../lib/usePageMeta';
+import { paperMeta, paperJsonLd } from '../lib/seo';
 import { useAsync } from '../hooks/useAsync';
 import './PaperViewer.css';
 
@@ -68,7 +69,16 @@ export default function PaperViewer() {
     return { id, paper: typeof update === 'function' ? update(current) : update };
   });
 
-  usePageMeta(paper?.title ?? 'Paper', paper?.title ? `View and download "${paper.title}" on PaperVault.` : undefined);
+  // Only approved papers are public; anything else (pending, rejected, missing)
+  // stays out of search results even if a link to it leaks.
+  const publicPaper = paper?.status === 'approved' ? paper : null;
+  const seo = publicPaper ? paperMeta(publicPaper) : null;
+  usePageMeta(seo?.title ?? paper?.title ?? 'Paper', seo?.description, {
+    noindex: !loading && !publicPaper,
+    path: seo?.path,
+    image: seo?.image,
+    jsonLd: publicPaper ? paperJsonLd(publicPaper) : undefined,
+  });
 
   // Load subjects/teachers *before* the modal opens so its dropdowns are never empty.
   async function openEdit() {
@@ -258,7 +268,7 @@ export default function PaperViewer() {
 
           <div className="paper-meta-panel">
             <div>
-              <div className="paper-meta-title">{paper.title}</div>
+              <h1 className="paper-meta-title">{paper.title}</h1>
               <StatusBadge status={paper.status} />
               {paper.status === 'rejected' && paper.rejection_reason && (isOwner || isMod) && (
                 <div className="rejection-note"><strong>Rejected:</strong> {paper.rejection_reason}</div>

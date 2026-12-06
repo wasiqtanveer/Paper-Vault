@@ -12,7 +12,7 @@ import './Login.css';
  * user in with a recovery session, so all that's left is choosing a new password.
  */
 export default function ResetPassword() {
-  usePageMeta('Reset password');
+  usePageMeta('Reset password', undefined, { noindex: true });
   const navigate = useNavigate();
   const { addToast } = useToast();
   const [next, setNext]       = useState('');

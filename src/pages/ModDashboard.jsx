@@ -5,6 +5,7 @@ import { getSubjects, getTeachers } from '../lib/lookups';
 import { paperAlt } from '../lib/paperTitle';
 import { CONTACT } from '../lib/contact';
 import { useEffect, useState } from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { invalidatePapers } from '../lib/cache';
 import { logActivity } from '../lib/activity';
 import { Link } from 'react-router-dom';
@@ -36,6 +37,7 @@ function ModCardSkeleton() {
 }
 
 export default function ModDashboard() {
+  usePageMeta('Moderation', undefined, { noindex: true });
   const { user, profile } = useAuth();
   const { addToast } = useToast();
   const [tab,     setTab]     = useState('pending');

@@ -15,27 +15,53 @@
          Allowed by hash in the CSP (vercel.json); keep the two in sync if this changes. -->
     <script>try{var t=localStorage.getItem('pv-theme')||'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f5f5':'#0a0a0a')}catch(e){}</script>
 
-    <title>PaperVault — Past Papers, Shared by Students</title>
-    <meta name="description" content="PaperVault is a community library of past exam papers. Browse, search, and download approved papers, or upload your own to help other students." />
+    <!-- seo:start — per-page tags. api/render.js swaps this block for crawlers and
+         usePageMeta updates it in the browser; keep both in step with src/lib/seo.js.
+         No canonical here: a static one would point every route at the home page. -->
+    <title>PaperVault — Past Exam Papers, Shared by Students</title>
+    <meta name="description" content="PaperVault is a free, moderated library of university past exam papers. Search by subject, teacher, year and semester, download the scans, or upload your own." />
+    <meta property="og:title" content="PaperVault — Past Exam Papers, Shared by Students" />
+    <meta property="og:description" content="PaperVault is a free, moderated library of university past exam papers. Search by subject, teacher, year and semester, download the scans, or upload your own." />
+    <meta property="og:image" content="https://paper-vault-ivory.vercel.app/og-image.png" />
+    <meta name="twitter:title" content="PaperVault — Past Exam Papers, Shared by Students" />
+    <meta name="twitter:description" content="PaperVault is a free, moderated library of university past exam papers. Search by subject, teacher, year and semester, download the scans, or upload your own." />
+    <meta name="twitter:image" content="https://paper-vault-ivory.vercel.app/og-image.png" />
+    <!-- seo:end -->
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PaperVault" />
-    <meta property="og:title" content="PaperVault — Past Papers, Shared by Students" />
-    <meta property="og:description" content="Browse, search, and download approved past exam papers, or upload your own to help other students." />
-    <meta property="og:url" content="https://paper-vault-ivory.vercel.app/" />
-    <meta property="og:image" content="https://paper-vault-ivory.vercel.app/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image:alt" content="PaperVault: past papers, shared by students." />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PaperVault — Past Papers, Shared by Students" />
-    <meta name="twitter:description" content="Browse, search, and download approved past exam papers, or upload your own to help other students." />
-    <meta name="twitter:image" content="https://paper-vault-ivory.vercel.app/og-image.png" />
 
-    <link rel="canonical" href="https://paper-vault-ivory.vercel.app/" />
+    <!-- Site identity for search results (site name, logo). A data block, not a
+         script, so the CSP does not need to allow it. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://paper-vault-ivory.vercel.app/#website",
+          "url": "https://paper-vault-ivory.vercel.app/",
+          "name": "PaperVault",
+          "alternateName": "Paper Vault",
+          "description": "A free, moderated library of university past exam papers, shared by students.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://paper-vault-ivory.vercel.app/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://paper-vault-ivory.vercel.app/#organization",
+          "name": "PaperVault",
+          "url": "https://paper-vault-ivory.vercel.app/",
+          "logo": "https://paper-vault-ivory.vercel.app/icon-512.png",
+          "sameAs": ["https://github.com/wasiqtanveer/Paper-Vault"]
+        }
+      ]
+    }
+    </script>
+
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

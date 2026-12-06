@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { m } from 'framer-motion';
 import { Mail, Globe, ExternalLink, GitBranch, Heart, Code2, Check } from 'lucide-react';
 import { usePageMeta } from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/seo';
 import { CONTACT, copyText } from '../lib/contact';
 import { useToast } from '../context/useToast';
 import ThemeLogo from '../components/ThemeLogo';
@@ -13,7 +14,7 @@ const EMAIL = CONTACT.email;
 const fadeUp = i => baseFadeUp(i, { y: 16, duration: 0.28, step: 0.07 });
 
 export default function About() {
-  usePageMeta('About', 'About PaperVault, the community past-paper library, and why it was built.');
+  usePageMeta(PAGE_META.about.title, PAGE_META.about.description);
   const { addToast } = useToast();
   const [copied, setCopied] = useState(false);
 
@@ -28,7 +29,7 @@ export default function About() {
   return (
     <div className="page-content">
       <div className="topbar">
-        <span className="topbar-title">About</span>
+        <h1 className="topbar-title">About</h1>
       </div>
 
       <div className="page-inner">
@@ -44,7 +45,7 @@ export default function About() {
             {/* Why I built this */}
             <m.div className="about-card" {...fadeUp(1)}>
               <div className="about-card-icon"><Heart size={18} /></div>
-              <div className="about-card-title">About This App &amp; Why We Built It</div>
+              <h2 className="about-card-title">About This App &amp; Why We Built It</h2>
               <div className="about-card-body">
                 <p>Past exam papers are hard to find. They end up scattered across WhatsApp groups and random drives, and you only get them if you know the right person.</p>
                 <p>PaperVault is one organized place where students can upload, browse, and access past papers by subject, teacher, term, and exam type.</p>
@@ -55,7 +56,7 @@ export default function About() {
             {/* Tech stack */}
             <m.div className="about-card" {...fadeUp(2)}>
               <div className="about-card-icon"><Code2 size={18} /></div>
-              <div className="about-card-title">Built With</div>
+              <h2 className="about-card-title">Built With</h2>
               <div className="about-stack-grid">
                 {[
                   { name: 'React 19',      desc: 'Frontend UI'     },
@@ -78,7 +79,7 @@ export default function About() {
             {/* Contribute */}
             <m.div className="about-card about-card-contribute" {...fadeUp(3)}>
               <div className="about-card-icon contribute"><GitBranch size={18} /></div>
-              <div className="about-card-title">Want to Contribute?</div>
+              <h2 className="about-card-title">Want to Contribute?</h2>
               <div className="about-card-body">
                 <p>PaperVault is open for contributions! Whether you want to fix a bug, suggest a feature, improve the UI, or add support for more universities — all help is welcome.</p>
                 <p>Reach out via LinkedIn or email and let's build something useful together.</p>

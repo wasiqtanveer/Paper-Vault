@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase';
 import { countRows } from '../lib/query';
 import { cachedQuery, cachedSafeQuery, peek } from '../lib/cache';
 import { usePageMeta } from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/seo';
 import { useToast } from '../context/useToast';
 import './Home.css';
 import PaperCard from '../components/PaperCard';
@@ -76,7 +77,7 @@ export default function Home() {
   const [query, setQuery]     = useState('');
   const navigate = useNavigate();
   const { addToast } = useToast();
-  usePageMeta('Home', 'Browse, search, and download approved past exam papers, or upload your own to help other students.');
+  usePageMeta(PAGE_META.home.title, PAGE_META.home.description);
 
   useEffect(() => {
     let alive = true;
@@ -101,6 +102,7 @@ export default function Home() {
 
   return (
     <div className="page-content">
+      <h1 className="sr-only">PaperVault: {PAGE_META.home.heading}</h1>
       <div className="topbar">
         <form className="search-wrapper" onSubmit={handleSearch} style={{ maxWidth: 360 }}>
           <span className="search-icon"><Search size={14} /></span>
@@ -130,7 +132,7 @@ export default function Home() {
       <div className="page-inner">
         <div className="page-header">
           <div>
-            <div className="page-title">Recently Added</div>
+            <h2 className="page-title">Recently Added</h2>
             <div className="page-subtitle">Latest approved papers from the vault</div>
           </div>
           <Link to="/browse" className="btn btn-ghost">View all →</Link>

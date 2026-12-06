@@ -5,6 +5,7 @@ import { DATE_SHORT, DATE_SHORT_YEAR, DATE_TIME, DATE_TIME_YEAR, formatDate, for
 import { fadeUp as baseFadeUp } from '../lib/motion';
 import { SUBJECTS_KEY, TEACHERS_KEY } from '../lib/lookups';
 import { useEffect, useState } from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { m, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronRight, Plus } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -29,6 +30,7 @@ const USERS_PAGE_SIZE = 25;
 const fadeUp = i => baseFadeUp(i, { y: 12, duration: 0.22, step: 0.05 });
 
 export default function AdminPanel() {
+  usePageMeta('Admin', undefined, { noindex: true });
   const { addToast } = useToast();
   const { profile: currentProfile } = useAuth();
   const [users,      setUsers]      = useState([]);

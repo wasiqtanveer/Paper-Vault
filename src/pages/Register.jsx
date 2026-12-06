@@ -1,5 +1,6 @@
 import GoogleIcon from '../components/GoogleIcon';
 import { useState, useEffect, useRef } from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/useAuth';
@@ -13,6 +14,7 @@ import './Login.css';
 import './Register.css';
 
 export default function Register() {
+  usePageMeta('Create an account', undefined, { noindex: true });
   const { signInWithGoogle } = useAuth();
   const [gLoading, setGLoading] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);

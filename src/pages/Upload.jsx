@@ -1,6 +1,7 @@
 import { TERMS, EXAM_TYPES } from '../lib/paperOptions';
 import { getSubjects, getTeachers } from '../lib/lookups';
 import { useEffect, useRef, useState } from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { invalidatePapers } from '../lib/cache';
 import { m } from 'framer-motion';
 import { FileImage, CheckCircle2, Plus } from 'lucide-react';
@@ -21,6 +22,7 @@ import './Upload.css';
 
 
 export default function Upload() {
+  usePageMeta('Upload a paper', undefined, { noindex: true });
   const { user, profile } = useAuth();
   const { addToast } = useToast();
   const fileInputRef = useRef(null);

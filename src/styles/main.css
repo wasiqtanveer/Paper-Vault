@@ -2,6 +2,9 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Headings are semantic here, not presentational: each class sets its own size. */
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+
 /* ── Skip-to-content link (visible only on keyboard focus) ── */
 .skip-link {
   position: fixed;

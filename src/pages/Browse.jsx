@@ -10,6 +10,7 @@ import { supabase } from '../lib/supabase';
 import { escapeLike } from '../lib/query';
 import { cachedSafeQuery, peek } from '../lib/cache';
 import { usePageMeta } from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/seo';
 import { useToast } from '../context/useToast';
 import './Browse.css';
 import PaperCard from '../components/PaperCard';
@@ -59,7 +60,7 @@ export default function Browse() {
   });
   const [debouncedQ, setDebouncedQ] = useState(initialQ);
   const { addToast } = useToast();
-  usePageMeta('Browse Papers', 'Search and filter the full library of approved past exam papers by subject, year, and semester.');
+  usePageMeta(PAGE_META.browse.title, PAGE_META.browse.description);
 
   // Debounce the title query so we don't fire a Supabase request on every keystroke.
   useEffect(() => {
@@ -161,7 +162,7 @@ export default function Browse() {
     <div className="page-content">
       <div className="topbar">
         <div className="browse-topbar-spacer">
-          <span className="browse-title">Browse Papers</span>
+          <h1 className="browse-title">Browse Papers</h1>
         </div>
       </div>
 

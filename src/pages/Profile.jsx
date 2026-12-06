@@ -2,6 +2,7 @@ import { reportWarning } from '../lib/logger';
 import { DATE_SHORT_YEAR, MONTH_YEAR, formatDate } from '../lib/formatDate';
 import { fadeUp as baseFadeUp } from '../lib/motion';
 import { useEffect, useState } from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { invalidatePapers } from '../lib/cache';
 import { confirmDialog } from '../lib/confirmDialog';
 import { m, AnimatePresence } from 'framer-motion';
@@ -21,6 +22,7 @@ import './Profile.css';
 const fadeUp = i => baseFadeUp(i, { y: 14, duration: 0.25, step: 0.06 });
 
 export default function Profile() {
+  usePageMeta('Your profile', undefined, { noindex: true });
   const { user, profile, refreshProfile, isStaff: isMod, isAdmin } = useAuth();
   // Google-only accounts have no password to verify, so the change-password flow can't work for them.
   const hasPassword = user?.app_metadata?.providers?.includes('email') ?? true;
